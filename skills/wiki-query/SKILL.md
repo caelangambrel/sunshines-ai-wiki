@@ -7,7 +7,7 @@ description: "Use for any question a Sunshine's AI Wiki vault can answer: 'what 
 
 1. Find the vault (the folder with `AGENTS.md`), read `AGENTS.md`, `_meta/vault.md`, `wiki/index.md` and `wiki/hot.md`.
 2. Follow **AGENTS.md section 6.2 (Query)**:
-   - Search names, aliases, synonyms, channel and date range, not only the literal words. `python3 scripts/vault.py find <words>` searches bodies, frontmatter and image alt text in one pass, treats photo, picture, pic, image and screenshot as the same word, and ranks items first.
+   - Search names, aliases, synonyms, channel and date range, not only the literal words. `python3 scripts/vault.py find <words>` searches bodies, frontmatter and image alt text in one pass, treats photo, picture, pic, image and screenshot as the same word, takes a whole question, and ranks the notes that match the most words first, items before raw files.
    - For photos, search alt text and the `attachments` field, then show the images themselves.
    - For "what's open", run `python3 scripts/vault.py open` (add `--from "Name"` for one sender), or read `items/INDEX.md`.
    - Never answer "nothing found" until the index, a full-text search of `wiki/`, `items/` and `raw/`, and a frontmatter search are all empty. Say where you looked.

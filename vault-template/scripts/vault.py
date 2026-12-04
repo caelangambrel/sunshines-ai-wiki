@@ -263,8 +263,10 @@ def cmd_lint(root: Path, args) -> int:
             st = fm.get("status")
             if st and st not in ITEM_STATUSES:
                 errors.append(f"{r}: unknown status '{st}'")
-            if fm.get("raw") and not (root / str(fm["raw"])).exists():
-                errors.append(f"{r}: raw file not found: {fm['raw']}")
+            raw_ref = str(fm.get("raw") or "")
+            # Vault-root path is the convention; a path relative to the note also works.
+            if raw_ref and not (root / raw_ref).exists() and not (p.parent / raw_ref).exists():
+                errors.append(f"{r}: raw file not found: {raw_ref}")
             for a in fm.get("attachments") or []:
                 if a and not (root / str(a)).exists():
                     errors.append(f"{r}: attachment not found: {a}")
@@ -399,6 +401,8 @@ STOPWORDS = {
     "its", "me", "my", "of", "on", "or", "our", "say", "said", "send", "sent", "she", "show", "that",
     "the", "their", "them", "they", "this", "to", "us", "was", "we", "were", "what", "whats", "when",
     "where", "wheres", "which", "who", "why", "with", "you", "your",
+    "how", "much", "many", "will", "would", "could", "should", "be", "been", "there", "if", "so",
+    "want", "wanted", "need", "needed", "ask", "asked", "tell", "told", "know", "let", "please",
 }
 
 
@@ -440,11 +444,22 @@ def matches(text: str, words) -> bool:
 def cmd_find(root: Path, args) -> int:
     terms = search_terms(args.text)
     groups = [expand(t) for t in terms]
-    results, hidden = [], 0
+    scored, hidden = [], 0
     for p in md_files(root):
         text = p.read_text(encoding="utf-8", errors="replace")
         low = text.lower()
-        if not all(matches(low, g) for g in groups):
+        hits = sum(1 for g in groups if matches(low, g))
+        if hits:
+            scored.append((hits, p, text))
+    # Notes with every word come first. A question rarely has every word in the note
+    # ("What did Sam want ...?"), so with none, show the notes that match the most words,
+    # as long as that is at least half of them.
+    best = max((h for h, _, _ in scored), default=0)
+    need = len(groups) if best == len(groups) else max(best, (len(groups) + 1) // 2)
+    partial = bool(scored) and best < len(groups)
+    results = []
+    for hits, p, text in scored:
+        if hits < need:
             continue
         fm, _, _ = read_note(p)
         fm = fm or {}
@@ -452,9 +467,9 @@ def cmd_find(root: Path, args) -> int:
         if (kind == "meta" or p.name in ("CLAUDE.md", "GEMINI.md")) and not args.all:
             hidden += 1
             continue
-        results.append((TYPE_RANK.get(kind, 5), -len(re.findall(r"!\[", text)), rel(root, p), fm, text))
-    results.sort(key=lambda x: (x[0], x[1], x[2]))
-    for _, _, r, fm, text in results:
+        results.append((-hits, TYPE_RANK.get(kind, 5), -len(re.findall(r"!\[", text)), rel(root, p), fm, text))
+    results.sort(key=lambda x: x[:4])
+    for _, _, _, r, fm, text in results:
         kind = fm.get("type", "")
         line = f"{r}  [{kind}]"
         if fm.get("from"):
@@ -472,7 +487,8 @@ def cmd_find(root: Path, args) -> int:
                 where = rel(root, target) if target and target.is_relative_to(root) else src
                 print(f"    image: {alt} -> {where}")
     extra = f" ({hidden} index and rules pages hidden, add --all to see them)" if hidden else ""
-    print(f"find: {len(results)} notes match {' '.join(terms)!r}{extra}")
+    how = f"match {best} of the {len(groups)} words in" if partial and results else "match"
+    print(f"find: {len(results)} notes {how} {' '.join(terms)!r}{extra}")
     return 0
 
 

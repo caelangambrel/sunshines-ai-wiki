@@ -115,6 +115,31 @@ class VaultTests(unittest.TestCase):
         self.assertIn("match 'setup pictures jordan'", r.stdout)
         self.assertNotIn("CLAUDE.md", r.stdout)
 
+    def test_find_shows_best_partial_match_for_a_question(self):
+        # "printers" and "jordan" are in the note; "cost" and "office" aren't.
+        r = run(self.vault, "find", "How much will printers cost for the office, Jordan?")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("items/2025-05-06-get-two-printer-quotes.md", r.stdout)
+        self.assertRegex(r.stdout, r"match \d of the \d words")
+
+    def test_find_with_no_match_says_so(self):
+        r = run(self.vault, "find", "zebra xylophone")
+        self.assertIn("find: 0 notes match 'zebra xylophone'", r.stdout)
+
+    def test_lint_accepts_raw_path_relative_to_the_note(self):
+        f = self.vault / "items" / "2025-05-06-get-two-printer-quotes.md"
+        f.write_text(f.read_text().replace("raw: raw/", "raw: ../raw/", 1))
+        r = run(self.vault, "lint")
+        self.assertNotIn("raw file not found", r.stdout)
+
+    def test_lint_catches_a_changed_raw_file(self):
+        run(self.vault, "manifest")
+        raw = next((self.vault / "raw" / "imessage").rglob("*.md"))
+        raw.write_text(raw.read_text() + "edited\n")
+        r = run(self.vault, "lint")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("RAW FILE CHANGED", r.stdout)
+
     def test_find_matches_irregular_plurals(self):
         f = self.vault / "items" / "2025-04-02-set-up-podcast-studio.md"
         f.write_text(f.read_text() + "\nThe shelf is in the corner.\n")
