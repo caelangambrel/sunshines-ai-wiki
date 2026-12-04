@@ -108,6 +108,18 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(r.returncode, 1)
         self.assertIn("quote not found in its raw file", r.stdout)
 
+    def test_find_takes_a_whole_question(self):
+        r = run(self.vault, "find", "Where are the setup pictures Jordan sent me?")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("items/2025-04-02-set-up-podcast-studio.md", r.stdout)
+        self.assertIn("match 'setup pictures jordan'", r.stdout)
+        self.assertNotIn("CLAUDE.md", r.stdout)
+
+    def test_find_matches_irregular_plurals(self):
+        f = self.vault / "items" / "2025-04-02-set-up-podcast-studio.md"
+        f.write_text(f.read_text() + "\nThe shelf is in the corner.\n")
+        self.assertIn("set-up-podcast-studio", run(self.vault, "find", "shelves").stdout)
+
     def test_from_handle_is_in_templates(self):
         for f in ["templates/item.md", "templates/raw.md"]:
             self.assertIn("from_handle:", (REPO / "vault-template" / f).read_text(), f)

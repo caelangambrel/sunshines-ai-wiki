@@ -73,6 +73,17 @@ class AgentTests(unittest.TestCase):
             self.assertFalse(d.is_symlink(), d)
             self.assertTrue((d / "SKILL.md").is_file(), d)
 
+    def test_new_vault_installs_skills_into_a_global_folder(self):
+        target, skills = self.tmp / "v", self.tmp / "home" / ".agents" / "skills"
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "new_vault.py"), str(target), "--skills", str(skills)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(p.name for p in skills.iterdir()), agents.skill_names())
+        r = subprocess.run([sys.executable, str(REPO / "scripts" / "new_vault.py"), str(self.tmp / "v2"), "--skills", str(skills)],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("skipped skill wiki-ingest", r.stdout)
+
     def test_install_adds_skills_and_keeps_your_own_files(self):
         v = self.tmp / "mine"
         v.mkdir()

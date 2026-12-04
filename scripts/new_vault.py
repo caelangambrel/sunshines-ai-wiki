@@ -30,7 +30,7 @@ def main() -> int:
     if args.skills:
         dest = Path(args.skills).expanduser().resolve()
         dest.mkdir(parents=True, exist_ok=True)
-        for skill in sorted((HERE / "skills").iterdir()):
+        for skill in sorted(p for p in (HERE / "skills").iterdir() if (p / "SKILL.md").is_file()):
             if (dest / skill.name).exists():
                 print(f"skipped skill {skill.name}: already in {dest}")
                 continue

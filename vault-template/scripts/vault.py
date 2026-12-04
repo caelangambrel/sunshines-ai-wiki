@@ -392,6 +392,24 @@ def cmd_index(root: Path, args) -> int:
     return 0
 
 
+# Question words dropped from a search, so "where are the pictures Jordan sent me" finds the pictures.
+STOPWORDS = {
+    "a", "an", "and", "any", "are", "about", "all", "at", "by", "can", "did", "do", "does", "find", "for",
+    "from", "get", "give", "got", "had", "has", "have", "he", "her", "him", "his", "i", "in", "is", "it",
+    "its", "me", "my", "of", "on", "or", "our", "say", "said", "send", "sent", "she", "show", "that",
+    "the", "their", "them", "they", "this", "to", "us", "was", "we", "were", "what", "whats", "when",
+    "where", "wheres", "which", "who", "why", "with", "you", "your",
+}
+
+
+def search_terms(args_text):
+    """Split, lowercase and strip punctuation; drop question words unless nothing else is left."""
+    words = [w.strip("?.,!:;\"'()").lower() for a in args_text for w in a.split()]
+    words = [w[:-2] if w.endswith("'s") else w for w in words if w]
+    kept = [w for w in words if w.replace("'", "") not in STOPWORDS]
+    return kept or words
+
+
 def expand(term: str):
     """A term and the words people use for the same thing, plus a simple plural/singular."""
     t = term.lower()
@@ -400,6 +418,8 @@ def expand(term: str):
         if t in group:
             words |= group
     for w in list(words):
+        if len(w) > 4 and w.endswith("ves"):
+            words.add(w[:-3] + "f")
         if len(w) > 3 and w.endswith("s"):
             words.add(w[:-1])
         else:
@@ -418,7 +438,8 @@ def matches(text: str, words) -> bool:
 
 
 def cmd_find(root: Path, args) -> int:
-    groups = [expand(t) for t in args.text]
+    terms = search_terms(args.text)
+    groups = [expand(t) for t in terms]
     results, hidden = [], 0
     for p in md_files(root):
         text = p.read_text(encoding="utf-8", errors="replace")
@@ -428,7 +449,7 @@ def cmd_find(root: Path, args) -> int:
         fm, _, _ = read_note(p)
         fm = fm or {}
         kind = fm.get("type", "")
-        if kind == "meta" and not args.all:
+        if (kind == "meta" or p.name in ("CLAUDE.md", "GEMINI.md")) and not args.all:
             hidden += 1
             continue
         results.append((TYPE_RANK.get(kind, 5), -len(re.findall(r"!\[", text)), rel(root, p), fm, text))
@@ -451,7 +472,7 @@ def cmd_find(root: Path, args) -> int:
                 where = rel(root, target) if target and target.is_relative_to(root) else src
                 print(f"    image: {alt} -> {where}")
     extra = f" ({hidden} index and rules pages hidden, add --all to see them)" if hidden else ""
-    print(f"find: {len(results)} notes match {' '.join(args.text)!r}{extra}")
+    print(f"find: {len(results)} notes match {' '.join(terms)!r}{extra}")
     return 0
 
 

@@ -98,11 +98,11 @@ Already have a vault? `python3 scripts/agents.py install ~/Vaults/MyVault` adds 
 
 ```bash
 cd examples/demo-vault
-python3 scripts/vault.py find setup pictures
+python3 scripts/vault.py find "Where are the setup pictures Jordan sent me?"
 python3 scripts/vault.py open --from Jordan
 ```
 
-The first prints the item, who sent it, how and when, and the path of each photo. No note contains the word "pictures": the search knows it means the same as photo.
+The first prints the item, who sent it, how and when, and the path of each photo. No note contains the word "pictures": the search knows it means the same as photo, and it drops question words like "where" and "sent".
 
 ## Credits
 
