@@ -1,0 +1,20 @@
+filters:
+  and:
+    - file.inFolder("items")
+    - 'type == "item"'
+    - 'kind == "idea"'
+    - 'status != "done"'
+    - 'status != "dropped"'
+    - 'project.isEmpty()'
+views:
+  - type: table
+    name: Ideas
+    order:
+      - file.name
+      - from
+      - sent_at
+      - status
+      - project
+    sort:
+      - property: sent_at
+        direction: DESC

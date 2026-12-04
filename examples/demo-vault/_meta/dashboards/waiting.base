@@ -1,0 +1,17 @@
+filters:
+  and:
+    - file.inFolder("items")
+    - 'type == "item"'
+    - 'status == "waiting"'
+views:
+  - type: table
+    name: Waiting on someone
+    order:
+      - file.name
+      - from
+      - owner
+      - updated
+      - due
+    sort:
+      - property: updated
+        direction: ASC

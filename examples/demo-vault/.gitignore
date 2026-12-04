@@ -1,0 +1,13 @@
+# Per-machine Obsidian state
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
+.obsidian/cache
+.trash/
+.DS_Store
+
+# If you push this vault to a PUBLIC repo, uncomment these so private
+# messages, photos and people pages never leave your machine:
+# raw/
+# items/
+# wiki/people/
+# 00-inbox/

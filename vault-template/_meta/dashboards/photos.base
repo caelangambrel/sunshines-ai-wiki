@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.inFolder("items")
+    - 'type == "item"'
+    - '!attachments.isEmpty()'
+formulas:
+  photo: 'image(attachments[0])'
+views:
+  - type: cards
+    name: Photos and files
+    order:
+      - formula.photo
+      - file.name
+      - from
+      - source_app
+      - sent_at
+    sort:
+      - property: sent_at
+        direction: DESC

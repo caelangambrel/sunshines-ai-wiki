@@ -1,0 +1,24 @@
+filters:
+  and:
+    - file.inFolder("items")
+    - 'type == "item"'
+    - 'status != "done"'
+    - 'status != "dropped"'
+views:
+  - type: table
+    name: Open items
+    groupBy:
+      property: status
+      direction: ASC
+    order:
+      - file.name
+      - kind
+      - status
+      - from
+      - source_app
+      - sent_at
+      - due
+      - project
+    sort:
+      - property: sent_at
+        direction: ASC

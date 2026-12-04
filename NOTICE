@@ -1,0 +1,61 @@
+Sunshine's AI Wiki
+Copyright 2026 Caelan Gambrel
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This project is an original recipe that combines ideas, workflow designs and
+conventions from the four open-source projects below. No source code was
+copied from them; vault.py and every file here were written for this project.
+Where a convention or workflow is adapted from one of them, docs/how-it-blends.md
+says which. Their license notices are reproduced here as a courtesy and to
+satisfy their terms for any material that may be considered derived.
+
+------------------------------------------------------------------------------
+karpathy-llm-wiki - https://github.com/Astro-Han/karpathy-llm-wiki
+MIT License. Copyright (c) 2026 Yuhan Lei
+Adapted: raw/wiki split, the grounding invariant (locate before write),
+ingest triage dispositions, Outdated/Disputed status blocks, index and log
+formats, lint split into safe fixes / mechanical reports / judgment reports.
+
+------------------------------------------------------------------------------
+obsidian-wiki - https://github.com/Ar9av/obsidian-wiki
+MIT License. Copyright (c) 2026 Ar9av
+Adapted: hot.md session cache, source manifest for delta tracking, marking
+inferred claims, owner-specific vault config overriding framework defaults,
+entities/concepts category split, visibility idea for public vs private.
+
+------------------------------------------------------------------------------
+claude-obsidian - https://github.com/AgriciDaniel/claude-obsidian
+MIT License. Copyright (c) 2026 AgriciDaniel (AI Marketing Hub)
+Adapted: visible inbox that is never auto-deleted, content-hashed immutable
+raw sources, PARA routing for actionable notes, flat plural frontmatter with
+type/title/status/created/updated/tags, plan-before-bulk-write rule.
+
+------------------------------------------------------------------------------
+llmwiki - https://github.com/lucasastorian/llmwiki
+Apache License, Version 2.0 (no NOTICE file in the upstream repository).
+Copyright Lucas Astorian and contributors.
+Adapted: footnote citations back to sources, overview hub page, treating the
+owner's own notes as distinct from source claims, folding new sources into
+existing pages, and the option of an MCP server or scheduled routine on top.
+
+------------------------------------------------------------------------------
+MIT License text (applies to the three MIT projects above):
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -1,0 +1,12 @@
+{
+  "useMarkdownLinks": true,
+  "newLinkFormat": "relative",
+  "alwaysUpdateLinks": true,
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00-inbox",
+  "attachmentFolderPath": "00-inbox",
+  "userIgnoreFilters": [
+    "_meta/raw-manifest.json"
+  ],
+  "propertiesInDocument": "visible"
+}
