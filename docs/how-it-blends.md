@@ -25,4 +25,10 @@ Two more checks that none of the four run mechanically:
 - **Quotes are checked against the source.** Lint fails when a line quoted under an item's Original is not in its raw file, so an agent can't put words in someone's mouth.
 - **Open items are one command away.** `vault.py open --from "Name" --save` lists what's still open and saves it to `outputs/` for the weekly review.
 
-Related: [Getting started](getting-started.md), [Bringing in your messages, mail and photos](bringing-in-sources.md), [Bringing an existing vault over](existing-vault.md)
+## Agent support
+
+Of the four, only obsidian-wiki ships files for many agents: `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.hermes.md`, `.agents/skills/` (which Codex loads, so it already works with Codex), `.claude/skills/`, `.claude-plugin/`, `.cursor/`, `.windsurf/`, `.kiro/`, `.pi/skills/`, `.agent/` and Copilot instructions. karpathy-llm-wiki is a single root `SKILL.md` (Codex can load it as a skill, but it has no Codex-specific files). claude-obsidian ships `AGENTS.md`, `GEMINI.md`, a Claude plugin, Cursor, Windsurf and Copilot rules. llmwiki has an `AGENTS.md` for its web app and an MCP server.
+
+This recipe takes obsidian-wiki's set, adds `.grok/skills/`, `.clinerules/` and Aider, keeps karpathy-llm-wiki's root `SKILL.md` so the repo installs as one skill, and puts the same files **inside every vault**, so the agent works from the vault folder. All of them are generated from `skills/` and `AGENTS.md` by `scripts/agents.py`, and a test fails if any copy drifts. See [Connect your agent](connect-your-agent.md).
+
+Related: [Connect your agent](connect-your-agent.md), [Getting started](getting-started.md), [Bringing in your messages, mail and photos](bringing-in-sources.md), [Bringing an existing vault over](existing-vault.md)

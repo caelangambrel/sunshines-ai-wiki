@@ -8,7 +8,7 @@ cd sunshines-ai-wiki
 python3 scripts/new_vault.py ~/Vaults/Personal --skills ~/.claude/skills
 ```
 
-`new_vault.py` copies `vault-template/` and refuses to write into a folder that already has files, so it can't overwrite a vault. `--skills` copies the four agent skills (ingest, query, lint, review) into your agent's skills folder; it skips any skill that's already there.
+`new_vault.py` copies `vault-template/` and refuses to write into a folder that already has files, so it can't overwrite a vault. The new vault already carries the four skills (ingest, query, lint, review) in each agent's folder. `--skills` also copies them into a global skills folder so they work outside the vault; it skips any skill that's already there.
 
 Make one vault per world that doesn't cross-link: for example one for each job or client, one for personal life. Each vault gets its own `_meta/vault.md`.
 
@@ -27,7 +27,7 @@ Fill in `_meta/vault.md`: owner, time zone, scope, key people, channels.
 
 ## 4. Start your agent in the vault folder
 
-Any agent that reads `AGENTS.md` or `CLAUDE.md` works (Claude Code, Codex, Cursor, Gemini CLI). Then:
+The vault already has the files every major agent looks for (Codex, Claude Code, Cursor, Gemini CLI, OpenCode, OpenClaw, Hermes, Copilot, Grok Build and more), so there's nothing to set up. Which file each one reads, and what to do for cloud apps like Manus and ChatGPT: [Connect your agent](connect-your-agent.md). Then:
 
 - "Ingest my inbox."
 - "What's still open from Jordan?"
@@ -56,4 +56,4 @@ python3 scripts/vault.py find WORDS # search bodies, frontmatter and photo descr
 
 Standard library only, Python 3.9 or later.
 
-Related: [How it blends](how-it-blends.md), [Bringing an existing vault over](existing-vault.md)
+Related: [Connect your agent](connect-your-agent.md), [How it blends](how-it-blends.md), [Bringing an existing vault over](existing-vault.md)

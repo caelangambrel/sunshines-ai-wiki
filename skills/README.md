@@ -1,6 +1,6 @@
 # Agent skills
 
-Install with `python3 scripts/new_vault.py <vault> --skills ~/.claude/skills`, or copy these folders into your agent's skills folder. Each one points the agent at the matching section of the vault's `AGENTS.md`.
+This folder is the only copy of the skills. Every vault carries them in `.agents/skills/`, `.claude/skills/` and the other agent folders, all generated from here by `python3 scripts/agents.py sync` (see [Connect your agent](../docs/connect-your-agent.md)). Each skill points the agent at the matching section of the vault's `AGENTS.md`.
 
 - [wiki-ingest](wiki-ingest/SKILL.md): inbox and pasted messages into raw, items and wiki
 - [wiki-query](wiki-query/SKILL.md): answer from the vault, find photos, list what's open (read only)

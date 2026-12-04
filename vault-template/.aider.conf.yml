@@ -1,0 +1,3 @@
+# Aider: load the rules file into every chat.
+read:
+  - AGENTS.md

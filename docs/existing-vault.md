@@ -5,7 +5,7 @@ The recipe never touches a vault on its own. Adopting one is a planned migration
 ## The plan the agent should show you before changing anything
 
 1. **Snapshot.** Commit the vault to git (or copy it) so every step can be undone.
-2. **Add the rule files** next to your notes: `AGENTS.md`, `CLAUDE.md`, `HOME.md`, `_meta/`, `templates/`, `scripts/`, and the empty folders that don't exist yet. Nothing existing is renamed in this step.
+2. **Add the rule files** next to your notes: `AGENTS.md`, `HOME.md`, `_meta/`, `templates/`, `scripts/`, and the empty folders that don't exist yet. Then run `python3 scripts/agents.py install <vault>` from the recipe to add every agent's files and skills; it keeps any file of yours with the same name. Nothing existing is renamed in this step.
 3. **Map your folders.** The agent proposes a table like the one below and waits for your yes.
 4. **Move in small batches** (20 files or fewer), running `python3 scripts/vault.py lint` after each batch. Obsidian's "Automatically update internal links" (on in the template settings) keeps links working when files move inside Obsidian; outside Obsidian, the agent rewrites links itself and lint confirms.
 5. **Backfill provenance last.** Old notes rarely say where an ask came from. The agent marks those `source_app: unknown` and lists them, rather than guessing.

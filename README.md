@@ -4,7 +4,9 @@
 
 Most "LLM wiki" setups compile what you *read* into knowledge. This one also tracks what people *ask* you. Every text, email, Slack message, voice note and photo goes in once, verbatim, with its source. The AI turns it into linked notes you can search in seconds ("where are the setup pictures Jordan sent me?") and into items you can track to done.
 
-It blends the best of four open-source LLM wiki projects (credits below) into one plain-markdown recipe that works in Obsidian, on GitHub and with any agent that reads `AGENTS.md` or `CLAUDE.md`.
+It blends the best of four open-source LLM wiki projects (credits below) into one plain-markdown recipe that works in Obsidian, on GitHub and with every major AI agent.
+
+![How a message flows through the vault: you send it in, it lands in the inbox, a verbatim copy goes to raw, asks become items and knowledge goes to the wiki, then projects and outputs](assets/flow.svg)
 
 ## The layers
 
@@ -42,6 +44,24 @@ Want to look first? Open [`examples/demo-vault/`](examples/demo-vault/HOME.md) a
 
 Full guide: [docs/getting-started.md](docs/getting-started.md).
 
+## Use it with your agent
+
+Every vault already carries the files each agent looks for, all pointing at one shared copy of the rules and skills. Start the agent inside the vault folder and it works.
+
+| Agent | What it reads in the vault |
+|---|---|
+| Codex, OpenCode, OpenClaw, Pi | `AGENTS.md` and `.agents/skills/` |
+| Claude Code | `CLAUDE.md` and `.claude/skills/` (or the plugin in `.claude-plugin/`) |
+| Gemini CLI | `GEMINI.md` and `.agents/skills/` (or `gemini-extension.json`) |
+| Hermes | `.hermes.md`, `AGENTS.md` and `.agents/skills/` |
+| Cursor | `.cursor/rules/` and `.cursor/skills/` |
+| GitHub Copilot | `.github/copilot-instructions.md` and `.agents/skills/` |
+| Grok Build | `AGENTS.md` and `.grok/skills/` |
+| Windsurf, Kiro, Antigravity, Cline, Aider | `.windsurf/`, `.kiro/`, `.agent/`, `.clinerules/`, `.aider.conf.yml` |
+| Manus, ChatGPT, Grok app | Upload a skill zip (`python3 scripts/agents.py zip dist/`) or paste the chat prompt |
+
+Already have a vault? `python3 scripts/agents.py install ~/Vaults/MyVault` adds the agent files and skills and changes nothing else. Details, plus Hey Clicky and Composio: [docs/connect-your-agent.md](docs/connect-your-agent.md).
+
 ## What's in this repo
 
 | Path | What it is |
@@ -51,10 +71,15 @@ Full guide: [docs/getting-started.md](docs/getting-started.md).
 | [vault-template/templates/](vault-template/templates/item.md) | Note templates: raw, item, person, org, concept, project, area, output |
 | [vault-template/scripts/vault.py](vault-template/scripts/vault.py) | `manifest`, `lint`, `index`, `find`, `open`. Standard library only, Python 3.9+ |
 | [vault-template/_meta/dashboards/](vault-template/_meta/dashboards/README.md) | Obsidian Bases tables: open items, ideas, waiting, photos |
-| [skills/](skills/README.md) | Agent Skills: `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-review` |
+| [SKILL.md](SKILL.md) | The whole recipe as one skill: makes a vault, then routes to the four workflows |
+| [skills/](skills/README.md) | Agent Skills: `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-review`. The only copy; every agent folder links here |
+| [scripts/agents.py](scripts/agents.py) | Generates every agent file (`sync`, `check`), adds them to an existing vault (`install`), zips skills for upload (`zip`) |
+| `.agents/`, `.claude/`, `.cursor/`, `.windsurf/`, `.kiro/`, `.pi/`, `.grok/`, `.agent/`, `.clinerules/`, `.github/` | Agent folders, generated. Same set inside every vault |
+| [.claude-plugin/](.claude-plugin/plugin.json), [plugin.json](plugin.json), [gemini-extension.json](gemini-extension.json) | Install as a Claude Code plugin, an agent plugin or a Gemini CLI extension |
+| [AGENTS.md](AGENTS.md) | Rules for an agent changing this repo |
 | [scripts/new_vault.py](scripts/new_vault.py) | Makes a new vault; refuses to touch a folder that isn't empty |
 | [examples/demo-vault/](examples/demo-vault/HOME.md) | A small worked example |
-| [docs/](docs/README.md) | How it blends the four repos, getting started, bringing in texts and email, adopting an existing vault |
+| [docs/](docs/README.md) | Getting started, connecting your agent, bringing in texts and email, adopting an existing vault, how it blends the four repos |
 | [tests/](tests/test_vault.py) | `python3 -m unittest discover tests` |
 
 ## Say this to your agent

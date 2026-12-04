@@ -1,0 +1,19 @@
+{
+  "name": "sunshines-ai-wiki",
+  "owner": {
+    "name": "Caelan Gambrel",
+    "url": "https://github.com/caelangambrel"
+  },
+  "metadata": {
+    "description": "Sunshine's AI Wiki: an Obsidian vault your AI keeps."
+  },
+  "plugins": [
+    {
+      "name": "sunshines-ai-wiki",
+      "source": "./",
+      "description": "Ingest messages, mail and photos with their source, track every ask to done, and search it all in seconds.",
+      "category": "productivity",
+      "homepage": "https://github.com/caelangambrel/sunshines-ai-wiki"
+    }
+  ]
+}
