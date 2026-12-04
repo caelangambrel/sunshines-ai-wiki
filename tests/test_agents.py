@@ -41,20 +41,33 @@ class AgentTests(unittest.TestCase):
                     self.assertTrue(f.is_file(), f)
                     self.assertEqual(f.read_text(), (REPO / "skills" / n / "SKILL.md").read_text(), f)
 
-    def test_codex_and_claude_folders_exist_everywhere(self):
+    def test_agent_files_exist_everywhere(self):
         for place in PLACES:
-            for rel in [".agents/skills", ".claude/skills", "CLAUDE.md", "GEMINI.md", ".hermes.md",
-                        ".cursor/rules/sunshines-ai-wiki.mdc", ".github/copilot-instructions.md",
-                        ".windsurf/rules/sunshines-ai-wiki.md", ".kiro/steering/sunshines-ai-wiki.md",
-                        ".clinerules/sunshines-ai-wiki.md", ".agent/rules/sunshines-ai-wiki.md", ".pi/skills",
-                        ".grok/skills", ".aider.conf.yml"]:
+            for rel in [".agents/skills", ".claude/skills", ".kiro/skills", ".grok/skills", "CLAUDE.md",
+                        "GEMINI.md", ".github/copilot-instructions.md", ".aider.conf.yml"]:
                 self.assertTrue((place / rel).exists(), place / rel)
+
+    def test_no_folders_that_no_agent_needs(self):
+        # Each of these agents reads AGENTS.md and .agents/skills or .claude/skills itself;
+        # a .hermes.md would stop Hermes from loading AGENTS.md at all.
+        for place in PLACES:
+            for rel in [".cursor", ".windsurf", ".kiro/steering", ".agent", ".clinerules", ".pi", ".hermes.md"]:
+                self.assertFalse((place / rel).exists(), place / rel)
+            dots = {p.name for p in place.iterdir() if p.name.startswith(".")}
+            allowed = {".agents", ".claude", ".kiro", ".grok", ".github", ".aider.conf.yml", ".obsidian",
+                       ".gitignore", ".git", ".claude-plugin"}
+            self.assertEqual(dots - allowed, set(), place)
+
+    def test_every_skill_folder_is_documented(self):
+        doc = (REPO / "docs" / "connect-your-agent.md").read_text()
+        for sd in agents.SKILL_DIRS:
+            self.assertIn(f"`{sd}/`", doc, sd)
         self.assertTrue((REPO / "AGENTS.md").is_file())
         self.assertTrue((REPO / "SKILL.md").is_file())
 
     def test_rule_files_link_to_files_that_exist(self):
         for place in PLACES:
-            for rel in agents.RULE_FILES:
+            for rel in agents.files_for(place, place != REPO):
                 f = place / rel
                 for target in re.findall(r"\]\(([^)#]+)\)", f.read_text()):
                     self.assertTrue((f.parent / target).is_file(), f"{f}: {target}")
@@ -138,7 +151,10 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(lines[0], "---")
             self.assertEqual(lines[1], f"name: {n}")
             self.assertTrue(lines[2].startswith("description: "))
-            self.assertLessEqual(len(lines[2]), 1100)
+            # Kiro and the Agent Skills spec cap the description at 1024 characters and the
+            # name at 64 lowercase letters, digits and hyphens, matching the folder.
+            self.assertLessEqual(len(lines[2]) - len("description: "), 1024)
+            self.assertRegex(n, r"^[a-z0-9-]{1,64}$")
 
 
 if __name__ == "__main__":

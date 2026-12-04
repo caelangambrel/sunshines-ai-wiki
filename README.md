@@ -50,15 +50,17 @@ Every vault already carries the files each agent looks for, all pointing at one 
 
 | Agent | What it reads in the vault |
 |---|---|
-| Codex, OpenCode, OpenClaw, Pi | `AGENTS.md` and `.agents/skills/` |
+| Codex, Antigravity, OpenCode, OpenClaw, Pi, Windsurf, Hermes | `AGENTS.md` and `.agents/skills/` |
 | Claude Code | `CLAUDE.md` and `.claude/skills/` (or the plugin in `.claude-plugin/`) |
 | Gemini CLI | `GEMINI.md` and `.agents/skills/` (or `gemini-extension.json`) |
-| Hermes | `.hermes.md`, `AGENTS.md` and `.agents/skills/` |
-| Cursor | `.cursor/rules/` and `.cursor/skills/` |
-| GitHub Copilot | `.github/copilot-instructions.md` and `.agents/skills/` |
+| Cursor | `AGENTS.md` and `.claude/skills/` |
+| GitHub Copilot | `AGENTS.md`, `.github/copilot-instructions.md` and `.agents/skills/` |
 | Grok Build | `AGENTS.md` and `.grok/skills/` |
-| Windsurf, Kiro, Antigravity, Cline, Aider | `.windsurf/`, `.kiro/`, `.agent/`, `.clinerules/`, `.aider.conf.yml` |
+| Kiro | `AGENTS.md` and `.kiro/skills/` |
+| Cline, Aider | `AGENTS.md` (Aider through `.aider.conf.yml`) |
 | Manus, ChatGPT, Grok app | Upload a skill zip (`python3 scripts/agents.py zip dist/`) or paste the chat prompt |
+
+To use it in every vault in Claude Code: `/plugin install sunshines-ai-wiki --marketplace caelangambrel/sunshines-ai-wiki`.
 
 Already have a vault? `python3 scripts/agents.py install ~/Vaults/MyVault` adds the agent files and skills and changes nothing else. Details, plus Hey Clicky and Composio: [docs/connect-your-agent.md](docs/connect-your-agent.md).
 
@@ -74,7 +76,7 @@ Already have a vault? `python3 scripts/agents.py install ~/Vaults/MyVault` adds 
 | [SKILL.md](SKILL.md) | The whole recipe as one skill: makes a vault, then routes to the four workflows |
 | [skills/](skills/README.md) | Agent Skills: `wiki-ingest`, `wiki-query`, `wiki-lint`, `wiki-review`. The only copy; every agent folder links here |
 | [scripts/agents.py](scripts/agents.py) | Generates every agent file (`sync`, `check`), adds them to an existing vault (`install`), zips skills for upload (`zip`) |
-| `.agents/`, `.claude/`, `.cursor/`, `.windsurf/`, `.kiro/`, `.pi/`, `.grok/`, `.agent/`, `.clinerules/`, `.github/` | Agent folders, generated. Same set inside every vault |
+| `.agents/`, `.claude/`, `.kiro/`, `.grok/`, `.github/`, `CLAUDE.md`, `GEMINI.md`, `.aider.conf.yml` | Agent files, generated. Only what an agent that skips `AGENTS.md` or `.agents/skills` needs. Same set inside every vault |
 | [.claude-plugin/](.claude-plugin/plugin.json), [plugin.json](plugin.json), [gemini-extension.json](gemini-extension.json) | Install as a Claude Code plugin, an agent plugin or a Gemini CLI extension |
 | [AGENTS.md](AGENTS.md) | Rules for an agent changing this repo |
 | [scripts/new_vault.py](scripts/new_vault.py) | Makes a new vault; refuses to touch a folder that isn't empty |

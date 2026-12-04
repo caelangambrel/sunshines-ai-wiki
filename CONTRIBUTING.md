@@ -16,7 +16,7 @@ Thanks for helping make Sunshine's AI Wiki better.
 2. **Never weaken the four invariants** (raw is immutable, claims are grounded, items have provenance, inference is marked).
 3. **No real personal data.** Examples use fictional people. Never commit real messages, photos, names or account details.
 4. **Keep the demo in step.** If you change `vault-template/AGENTS.md`, `scripts/vault.py` or a template, copy the change into `examples/demo-vault/`. A test checks this.
-5. **One source for agents.** Skills live only in `skills/`. Never edit the copies in `.agents/`, `.claude/`, `.cursor/` and the other agent folders; change `skills/` or `scripts/agents.py`, then run `python3 scripts/agents.py sync`.
+5. **One source for agents.** Skills live only in `skills/`. Never edit the copies in `.agents/`, `.claude/`, `.kiro/` and `.grok/`; change `skills/` or `scripts/agents.py`, then run `python3 scripts/agents.py sync`.
 6. Run `python3 -m unittest discover tests` before opening a pull request.
 
 ## How to submit

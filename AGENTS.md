@@ -12,7 +12,7 @@ This file is for an AI agent changing this repo. To **use** the recipe (make or 
 | `vault-template/` | Everything else a new vault starts with | Yes |
 | `examples/demo-vault/` | Fictional worked example; shares rules, script, templates and dashboards with the template | Keep in step |
 | `scripts/agents.py` | Generates every agent file and folder | Yes |
-| `.agents/`, `.claude/`, `.cursor/`, `.windsurf/`, `.kiro/`, `.pi/`, `.grok/`, `.agent/`, `.clinerules/`, `.github/copilot-instructions.md`, `.hermes.md`, `.aider.conf.yml`, `CLAUDE.md`, `GEMINI.md` (here and in each vault) | Generated pointers and skill links | **No.** Run `python3 scripts/agents.py sync` |
+| `.agents/skills`, `.claude/skills`, `.kiro/skills`, `.grok/skills`, `.github/copilot-instructions.md`, `.aider.conf.yml`, `CLAUDE.md`, `GEMINI.md` (here and in each vault) | Generated pointers and skill links | **No.** Run `python3 scripts/agents.py sync` |
 | `.claude-plugin/`, `plugin.json`, `gemini-extension.json` | Plugin manifests | Yes (bump the version in all three together) |
 | `docs/` | Guides | Yes |
 | `tests/` | `python3 -m unittest discover tests` | Yes |

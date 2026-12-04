@@ -3,8 +3,8 @@
 
 The skills live once, in skills/. The rules live once, in vault-template/AGENTS.md
 (for a vault) and SKILL.md / AGENTS.md (for this repo). Every agent-specific file
-or folder (.agents/skills, .claude/skills, .cursor/rules, .kiro/steering, ...) is
-generated from this script, so they can't drift apart.
+or folder (.agents/skills, .claude/skills, CLAUDE.md, ...) is generated from this
+script, so they can't drift apart.
 
   python3 scripts/agents.py sync          # write every agent file and skill link
   python3 scripts/agents.py check         # fail if anything is missing or out of date
@@ -27,17 +27,22 @@ SKILLS = REPO / "skills"
 VAULTS = [REPO / "vault-template", REPO / "examples" / "demo-vault"]
 NAME = "sunshines-ai-wiki"
 
-# Folders each agent scans for Agent Skills (SKILL.md). Each gets one entry per skill
-# in skills/, pointing back at skills/<name>.
+# Folders agents scan for Agent Skills (SKILL.md), checked against each agent's own docs
+# (Dec 2026). A folder is listed only when some agent needs it and reads neither of the
+# first two. Each gets one entry per skill in skills/, pointing back at skills/<name>.
 SKILL_DIRS = {
-    ".agents/skills": "Codex, OpenCode, OpenClaw, Gemini CLI, GitHub Copilot, Hermes (after `hermes skills trust`)",
-    ".claude/skills": "Claude Code",
-    ".cursor/skills": "Cursor",
-    ".windsurf/skills": "Windsurf",
-    ".kiro/skills": "Kiro",
-    ".pi/skills": "Pi",
-    ".grok/skills": "Grok Build",
+    ".agents/skills": "Codex, Gemini CLI, Antigravity, OpenCode, OpenClaw, Pi, GitHub Copilot, "
+                      "Windsurf (Devin Local), Kiro CLI, Grok Build agents window, Hermes (after `hermes skills trust`)",
+    ".claude/skills": "Claude Code, Cursor, OpenCode, GitHub Copilot, Grok Build agents window",
+    ".kiro/skills": "Kiro IDE (it doesn't read .agents/skills)",
+    ".grok/skills": "Grok Build terminal (its only project skills folder)",
 }
+
+# Not generated on purpose (checked Dec 2026): .cursor/rules, .windsurf/rules, .kiro/steering,
+# .agent/rules, .clinerules, .pi/skills and .hermes.md. Cursor, Windsurf, Kiro, Antigravity,
+# Cline and Pi already read AGENTS.md and one of the skill folders above, so those files
+# only repeated it. .hermes.md was harmful: Hermes loads only the first context file it
+# finds (.hermes.md before AGENTS.md), so a pointer there hid the real rules.
 
 
 def skill_names():
@@ -75,49 +80,25 @@ The skills are in `skills/` (also linked in `{skill_dir}/`). Never put real name
 """
 
 
-# Rule files: path -> (frontmatter, skill folder named in the body). Bodies are made by
-# vault_body or repo_body, with links fixed for each file's depth.
-RULE_FILES = {
-    ".cursor/rules/sunshines-ai-wiki.mdc": (
-        "---\ndescription: Sunshine's AI Wiki rules. Apply to every request in this folder.\nglobs:\nalwaysApply: true\n---\n\n",
-        ".cursor/skills"),
-    ".windsurf/rules/sunshines-ai-wiki.md": ("---\ntrigger: always_on\n---\n\n", ".windsurf/skills"),
-    ".kiro/steering/sunshines-ai-wiki.md": ("---\ninclusion: always\n---\n\n", ".kiro/skills"),
-    ".agent/rules/sunshines-ai-wiki.md": (
-        "---\nalwaysApply: true\ndescription: Sunshine's AI Wiki rules.\n---\n\n", ".agents/skills"),
-    ".clinerules/sunshines-ai-wiki.md": ("", ".agents/skills"),
-    ".github/copilot-instructions.md": ("", ".agents/skills"),
-    ".hermes.md": ("", ".agents/skills"),
-}
-
-
 def files_for(root: Path, is_vault: bool):
-    """Every generated text file for one place: {relative path: content}."""
+    """Every generated text file for one place: {relative path: content}.
+
+    Only for agents that don't read AGENTS.md by themselves: Claude Code (CLAUDE.md),
+    Gemini CLI (GEMINI.md), GitHub Copilot code review (copilot-instructions.md) and
+    Aider (.aider.conf.yml). Claude Code and Gemini CLI expand the @AGENTS.md import.
+    """
     files = {}
-    for rel, (front, skill_dir) in RULE_FILES.items():
-        depth = rel.count("/")
-        prefix = "../" * depth
-        body = vault_body(prefix + "AGENTS.md", skill_dir) if is_vault else repo_body(prefix, skill_dir)
-        files[rel] = front + body
     if is_vault:
         imp = "Read [AGENTS.md](AGENTS.md) and follow it. It is the only rule file for this vault; this file only points there.\n\n@AGENTS.md\n"
         files["CLAUDE.md"] = imp
         files["GEMINI.md"] = imp
+        files[".github/copilot-instructions.md"] = vault_body("../AGENTS.md", ".agents/skills")
     else:
         files["CLAUDE.md"] = repo_body("", ".claude/skills")
         files["GEMINI.md"] = repo_body("", ".agents/skills")
+        files[".github/copilot-instructions.md"] = repo_body("../", ".agents/skills")
     files[".aider.conf.yml"] = "# Aider: load the rules file into every chat.\nread:\n  - AGENTS.md\n"
-    files[".agent/workflows/sunshines-ai-wiki.md"] = antigravity_workflows(root, is_vault)
     return files
-
-
-def antigravity_workflows(root, is_vault):
-    lines = ["---", "name: sunshines-ai-wiki", "description: Sunshine's AI Wiki workflows.", "commands:"]
-    base = ".agents/skills" if is_vault else "skills"
-    for name in skill_names():
-        lines += [f"  - name: {name}", f"    skill: {base}/{name}/SKILL.md"]
-    lines += ["---", "", f"Each command runs the matching skill (paths are from the folder root). The rules are in {'AGENTS.md' if is_vault else 'SKILL.md'}.", ""]
-    return "\n".join(lines)
 
 
 def places():

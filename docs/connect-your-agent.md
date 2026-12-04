@@ -10,27 +10,27 @@ All of these files are generated from one source by `scripts/agents.py`: the ski
 |---|---|---|---|
 | **Codex** (ChatGPT's coding agent) | `AGENTS.md` | `.agents/skills/` | Built in. Type `$wiki-ingest` or just ask. |
 | **Claude Code** | `CLAUDE.md` (imports `AGENTS.md`) | `.claude/skills/` | Or install the plugin, below. |
-| **OpenCode** | `AGENTS.md` | `.agents/skills/` (also `.claude/skills/`) | |
-| **OpenClaw** | `AGENTS.md` | `.agents/skills/` | Use the vault as the workspace, or add it under `skills.load.extraDirs`. |
-| **Hermes** | `.hermes.md`, `AGENTS.md` | `.agents/skills/` | Project skills load after `hermes skills trust` in the vault. To use them everywhere, add the vault's `.agents/skills` to `skills.external_dirs` in `~/.hermes/config.yaml`. |
-| **Cursor** | `.cursor/rules/sunshines-ai-wiki.mdc`, `AGENTS.md` | `.cursor/skills/` | |
 | **Gemini CLI** | `GEMINI.md` (imports `AGENTS.md`) | `.agents/skills/` | Or install as an extension, below. |
-| **GitHub Copilot** | `.github/copilot-instructions.md`, `AGENTS.md` | `.agents/skills/` | |
-| **Grok Build** | `AGENTS.md`, `CLAUDE.md` | `.grok/skills/` | |
-| **Windsurf** | `.windsurf/rules/sunshines-ai-wiki.md` | `.windsurf/skills/` | |
-| **Kiro** | `.kiro/steering/sunshines-ai-wiki.md` | `.kiro/skills/` | |
-| **Antigravity** | `.agent/rules/sunshines-ai-wiki.md` | `.agent/workflows/` lists the four commands | |
-| **Pi** | `AGENTS.md` | `.pi/skills/` | |
-| **Cline** | `.clinerules/sunshines-ai-wiki.md` | reads the skill files it points to | |
+| **Antigravity** | `AGENTS.md` | `.agents/skills/` | |
+| **OpenCode** | `AGENTS.md` | `.agents/skills/`, `.claude/skills/` | |
+| **OpenClaw** | `AGENTS.md` | `.agents/skills/` | Use the vault as the workspace, or add it under `skills.load.extraDirs`. |
+| **Hermes** | `AGENTS.md` | `.agents/skills/` | Project skills load after `hermes skills trust` in the vault. To use them everywhere, add the vault's `.agents/skills` to `skills.external_dirs` in `~/.hermes/config.yaml`. Don't add a `.hermes.md`: Hermes loads only the first context file it finds, and that one comes before `AGENTS.md`. |
+| **Cursor** | `AGENTS.md` | `.claude/skills/` (current builds also `.agents/skills/`) | |
+| **GitHub Copilot** | `AGENTS.md`, `.github/copilot-instructions.md` | `.agents/skills/`, `.claude/skills/` | |
+| **Grok Build** | `AGENTS.md`, `CLAUDE.md` | `.grok/skills/` (terminal), `.agents/skills/` (agents window) | |
+| **Windsurf** (now Devin Local) | `AGENTS.md` | `.agents/skills/` | |
+| **Kiro** | `AGENTS.md` | `.kiro/skills/` (IDE), `.agents/skills/` (CLI) | |
+| **Pi** | `AGENTS.md` | `.agents/skills/` | |
+| **Cline** | `AGENTS.md` | ask for the workflow by name; it reads the skill file | |
 | **Aider** | `.aider.conf.yml` loads `AGENTS.md` | none (Aider has no skills); ask for the workflow by name | |
 
 These are hidden folders: Obsidian doesn't show them, and `vault.py` skips them.
 
 ### Install once, use in every vault
 
-- **Claude Code plugin:** in Claude Code, run `/plugin marketplace add caelangambrel/sunshines-ai-wiki`, then `/plugin install sunshines-ai-wiki@sunshines-ai-wiki`. The repo is private for now, so this works only for accounts with access to it.
+- **Claude Code plugin:** in Claude Code 2.1.275 or later, run `/plugin install sunshines-ai-wiki --marketplace caelangambrel/sunshines-ai-wiki`. On older versions, run `/plugin marketplace add caelangambrel/sunshines-ai-wiki`, then `/plugin install sunshines-ai-wiki@sunshines-ai-wiki`. The repo is private for now, so this works only for accounts with access to it.
 - **Gemini CLI extension:** `gemini extensions install https://github.com/caelangambrel/sunshines-ai-wiki`.
-- **Any skills folder:** `python3 scripts/new_vault.py <vault> --skills ~/.agents/skills` (Codex, OpenCode, Gemini CLI, Hermes and OpenClaw all read `~/.agents/skills`) or `--skills ~/.claude/skills` for Claude Code.
+- **Any skills folder:** `python3 scripts/new_vault.py <vault> --skills ~/.agents/skills` (Codex, Gemini CLI, Antigravity, OpenCode, OpenClaw, Pi, Hermes and Grok Build all read `~/.agents/skills`) or `--skills ~/.claude/skills` for Claude Code.
 - **Whole repo as one skill:** the root [`SKILL.md`](../SKILL.md) makes this repo a skill by itself, like karpathy-llm-wiki. Clone it into a skills folder (for example `git clone https://github.com/caelangambrel/sunshines-ai-wiki ~/.claude/skills/sunshines-ai-wiki`) and it can make new vaults and route to the four workflows.
 
 ### A vault you already have
